@@ -1,5 +1,6 @@
 import Icon from "./Icon.jsx";
 import AgentReplay from "./AgentReplay.jsx";
+import AskBar from "./AskBar.jsx";
 import { me, numbers } from "../content/site.js";
 
 export default function Hero() {
@@ -29,6 +30,7 @@ export default function Hero() {
                 <Icon name="mail" /> Email me
               </a>
             </div>
+            <AskBar />
             <p className="mt-6 flex items-start gap-2 text-sm text-soft">
               <span className="relative mt-1.5 flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon.jsx";
 import { me } from "../content/site.js";
+import { useAsk } from "../lib/ask.js";
 
 const LINKS = [
   ["#work", "Work"],
-  ["#ask", "Ask my portfolio"],
   ["#experience", "Experience"],
   ["#contact", "Contact"],
 ];
@@ -36,6 +36,7 @@ function ThemeButton() {
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const openAsk = useAsk();
 
   useEffect(() => {
     const update = () => setSolid(window.scrollY > 8);
@@ -61,6 +62,9 @@ export default function Nav() {
               {text}
             </a>
           ))}
+          <button type="button" onClick={() => openAsk()} className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-soft transition-colors hover:text-text">
+            <Icon name="chat" className="text-brand" /> Ask my portfolio
+          </button>
           <ThemeButton />
           <a href={me.resume} target="_blank" rel="noreferrer" className="btn btn-solid ml-1">
             Resume
@@ -89,6 +93,16 @@ export default function Nav() {
               {text}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              openAsk();
+            }}
+            className="flex items-center gap-2 py-3.5 text-left text-base"
+          >
+            <Icon name="chat" className="text-brand" /> Ask my portfolio
+          </button>
           <a href={me.resume} target="_blank" rel="noreferrer" className="btn btn-solid mt-3">
             View resume
           </a>
