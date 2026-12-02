@@ -53,6 +53,13 @@
 @utility tag { border: 1px solid var(--c-rule); border-radius: 999px; padding: 0.2rem 0.6rem; font-family: var(--font-mono); font-size: 11px; color: var(--c-soft); }
 @utility underline-link { text-decoration: underline; text-decoration-color: var(--c-rule); text-underline-offset: 4px; &:hover { text-decoration-color: var(--c-brand); } }
 
+/* Scroll reveal: elements marked data-reveal fade up once they enter the viewport
+   (see useReveal in App.jsx). Skipped entirely for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
   .rise-2 { animation-delay: .08s; }

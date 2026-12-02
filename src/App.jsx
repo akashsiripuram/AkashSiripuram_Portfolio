@@ -43,7 +43,29 @@ function AskButton({ onOpen, hidden }) {
   );
 }
 
+// Reveals elements marked data-reveal as they scroll into view. The "js" class
+// is added first so content stays visible if JavaScript never runs.
+function useReveal() {
+  useEffect(() => {
+    document.documentElement.classList.add("js");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function App() {
+  useReveal();
   const [askOpen, setAskOpen] = useState(false);
   const [pending, setPending] = useState(null);
 

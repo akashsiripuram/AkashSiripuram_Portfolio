@@ -8,6 +8,7 @@ export default function CompactCase({ item }) {
   return (
     <article
       id={slug}
+      data-reveal
       className="group flex flex-col rounded-2xl border border-rule bg-card p-5 transition duration-300 hover:-translate-y-0.5 hover:border-soft/40 hover:shadow-[0_12px_40px_-20px_rgb(0_0_0/0.35)] sm:p-6"
     >
       <p className="label">{tag}</p>

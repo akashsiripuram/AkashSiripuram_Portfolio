@@ -7,7 +7,7 @@ export default function Projects() {
   const [all, setAll] = useState(false);
   const shown = all ? projects : projects.filter((p) => p.featured);
   return (
-    <div id="projects" className="mt-6 overflow-hidden rounded-2xl border border-rule bg-card">
+    <div id="projects" data-reveal className="mt-6 overflow-hidden rounded-2xl border border-rule bg-card">
       <h3 className="label border-b border-rule px-5 py-4 sm:px-6">More projects</h3>
       <ul className="divide-y divide-rule">
         {shown.map((p) => (

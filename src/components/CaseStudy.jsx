@@ -4,8 +4,8 @@ import Flow from "./Flow.jsx";
 export default function CaseStudy({ item, number }) {
   const { slug, tag, name, oneLiner, problem, did, results, tech, flow, footnote, links } = item;
   return (
-    <article id={slug} className="grid gap-8 border-t border-rule py-12 first:border-0 first:pt-0 sm:py-16 lg:grid-cols-12 lg:gap-12">
-      <header className="lg:col-span-5">
+    <article id={slug} data-reveal className="grid gap-8 border-t border-rule py-12 first:border-0 first:pt-0 sm:py-16 lg:grid-cols-12 lg:gap-12">
+      <header className="min-w-0 lg:col-span-5">
         <p className="label">
           <span className="text-brand">{String(number).padStart(2, "0")}</span> · {tag}
         </p>
@@ -33,7 +33,7 @@ export default function CaseStudy({ item, number }) {
         )}
       </header>
 
-      <div className="space-y-6 lg:col-span-7">
+      <div className="min-w-0 space-y-6 lg:col-span-7">
         {flow && <Flow {...flow} />}
         <p className="leading-relaxed">
           <span className="label mr-2">Problem</span>

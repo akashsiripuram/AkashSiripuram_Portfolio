@@ -3,7 +3,7 @@ import { wins, credentials } from "../content/site.js";
 // One compact strip: hackathon wins, degree, certification, problem solving.
 export default function Credentials() {
   return (
-    <div className="grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-[1.4fr_1fr]">
+    <div data-reveal className="grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-[1.4fr_1fr]">
       <div className="bg-card p-5 sm:p-6">
         <p className="label">Hackathons</p>
         <p className="mt-3 font-serif text-2xl font-semibold">{wins.headline}</p>

@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <ol className="relative space-y-8 border-l border-rule pl-6 sm:pl-8">
       {jobs.map((j, i) => (
-        <li key={j.role + j.when} className="relative">
+        <li key={j.role + j.when} data-reveal className="relative">
           <span
             aria-hidden="true"
             className={`absolute top-2 -left-[1.95rem] size-3 rounded-full border-2 border-bg sm:-left-[2.45rem] ${i === 0 ? "bg-brand" : "bg-rule"}`}
