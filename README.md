@@ -6,9 +6,16 @@ Case studies of my work plus **Ask my portfolio**, a chat that answers recruiter
 
 Built with React, Vite and Tailwind CSS v4, deployed on Vercel.
 
+## Features
+
+- **Agent replay**: an animated, clearly labelled illustration in the hero of the Codex agent configuring 400+ Oracle C2M components (days of work down to about an hour)
+- **Ask my portfolio**: a search-style ask bar in the hero opens a chat panel (bottom sheet on phones, drawer on desktop). It answers with Claude using only this site's facts, and falls back to an offline search when the API isn't available. Shortcut: press `/`
+- **Case studies**: problem, what I did and results for Oracle and TubeGPT, with step diagrams that swipe on phones; compact cards for hackathon wins
+- Light and dark themes, scroll-reveal motion that respects reduced-motion settings, and a mobile-first layout
+
 ## Editing content
 
-All text lives in [`src/content/site.js`](src/content/site.js): headline, numbers, case studies, projects, experience, wins and skills. The page and the assistant both read from it, so updating that file updates both.
+All text lives in [`src/content/site.js`](src/content/site.js): headline, numbers, case studies, projects, experience, wins and skills. The page and the assistant both read from it, so updating that file updates both. Some details (full job bullets, skills, community roles) are kept there for the assistant but not shown on the page, so the page stays short.
 
 ## Project layout
 
