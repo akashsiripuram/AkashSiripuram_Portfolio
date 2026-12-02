@@ -21,7 +21,7 @@ export const person = {
     linkedin: "https://www.linkedin.com/in/siripuramakash",
     leetcode: "https://leetcode.com/u/Akash_siripuram/",
   },
-  photo: "/img/akash.webp",
+  photo: null, // e.g. "/img/akash.webp" once a photo of Akash is added to public/img/
 };
 
 export const proof = [

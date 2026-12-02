@@ -7,7 +7,9 @@ export default function Hero() {
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
         <div className="reveal">
           <div className="flex items-center gap-3">
-            <img src={person.photo} alt="" width="48" height="48" className="h-12 w-12 shrink-0 rounded-full object-cover lg:hidden" />
+            {person.photo && (
+              <img src={person.photo} alt="" width="48" height="48" className="h-12 w-12 shrink-0 rounded-full object-cover lg:hidden" />
+            )}
             <p className="eyebrow">
               {person.role} · {person.company} · {person.location}
             </p>
@@ -34,6 +36,7 @@ export default function Hero() {
             {person.openTo}
           </p>
         </div>
+        {person.photo && (
         <img
           src={person.photo}
           alt={`Portrait of ${person.name}`}
@@ -41,6 +44,7 @@ export default function Hero() {
           height="320"
           className="reveal hidden aspect-square w-64 rounded-[2rem] object-cover lg:block xl:w-80"
         />
+        )}
       </div>
 
       <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
