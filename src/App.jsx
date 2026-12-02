@@ -3,6 +3,7 @@ import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import Section from "./components/Section.jsx";
 import CaseStudy from "./components/CaseStudy.jsx";
+import CompactCase from "./components/CompactCase.jsx";
 import Projects from "./components/Projects.jsx";
 import Ask from "./components/Ask.jsx";
 import Experience from "./components/Experience.jsx";
@@ -54,11 +55,20 @@ export default function App() {
           id="work"
           label="Selected work"
           title="Case studies"
-          lead="Four projects, each with the problem, what I did and what changed — production work at Oracle first, then products I've shipped."
+          lead="Production work at Oracle first, then products I've shipped."
         >
-          {work.map((item, i) => (
-            <CaseStudy key={item.slug} item={item} number={i + 1} />
-          ))}
+          {work
+            .filter((w) => !w.compact)
+            .map((item, i) => (
+              <CaseStudy key={item.slug} item={item} number={i + 1} />
+            ))}
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {work
+              .filter((w) => w.compact)
+              .map((item) => (
+                <CompactCase key={item.slug} item={item} />
+              ))}
+          </div>
           <Projects />
         </Section>
         <Section id="ask" label="Ask my portfolio" title={`Ask anything about ${me.short}`}>
@@ -67,7 +77,7 @@ export default function App() {
         <Section id="experience" label="Experience" title="Where I've worked">
           <Experience />
         </Section>
-        <Section id="credentials" label="Credentials" title="Wins, education and skills">
+        <Section id="credentials" label="Credentials" title="Wins and education">
           <Credentials />
         </Section>
       </main>

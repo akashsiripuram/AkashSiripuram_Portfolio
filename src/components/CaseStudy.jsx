@@ -1,6 +1,5 @@
 import Icon from "./Icon.jsx";
 import Flow from "./Flow.jsx";
-import Cover from "./Cover.jsx";
 
 export default function CaseStudy({ item, number }) {
   const { slug, tag, name, oneLiner, problem, did, results, tech, flow, footnote, links } = item;
@@ -35,11 +34,11 @@ export default function CaseStudy({ item, number }) {
       </header>
 
       <div className="space-y-6 lg:col-span-7">
-        {flow ? <Flow {...flow} /> : <Cover name={name} tag={tag} results={results} />}
-        <div>
-          <h4 className="label">The problem</h4>
-          <p className="mt-2 leading-relaxed">{problem}</p>
-        </div>
+        {flow && <Flow {...flow} />}
+        <p className="leading-relaxed">
+          <span className="label mr-2">Problem</span>
+          {problem}
+        </p>
         <div>
           <h4 className="label">What I did</h4>
           <ul className="mt-2 space-y-2.5">

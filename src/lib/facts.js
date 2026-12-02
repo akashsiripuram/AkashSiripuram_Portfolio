@@ -26,7 +26,7 @@ export function facts() {
   work.forEach((w) => {
     add(w.name, w.slug, `${w.name} (${w.tag}): ${w.oneLiner}`);
     add(w.name, w.slug, `The problem ${w.name} solves: ${w.problem}`);
-    w.did.forEach((d) => add(w.name, w.slug, d));
+    [...w.did, ...(w.more || [])].forEach((d) => add(w.name, w.slug, d));
     add(w.name, w.slug, `${w.name} results: ${w.results.map(([a, b]) => `${a} ${b}`).join("; ")}. Tech: ${w.tech.join(", ")}.`);
     w.links.forEach(([label, href]) => add(w.name, w.slug, `${w.name} ${label.toLowerCase()}: ${href}`));
   });

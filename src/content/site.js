@@ -1,5 +1,7 @@
 // Everything the site says lives here. The page renders it, and the
 // "Ask my portfolio" assistant answers only from it — so keep it factual.
+// Some fields (job bullets, clubs, skills, a case study's `more`) are kept for
+// the assistant but not shown on the page, so the page stays short.
 
 export const me = {
   name: "Akash Siripuram",
@@ -9,7 +11,7 @@ export const me = {
   city: "Hyderabad, India",
   pitch: ["I build AI agents that turn", "days", "of enterprise work into an hour."],
   about:
-    "I'm an Associate Consultant Developer at Oracle, working on Oracle Utilities Customer to Meter (C2M). I build agentic automation with Codex, LangGraph and LangChain on top of enterprise billing systems, and ship full-stack products with React, Node.js and FastAPI.",
+    "Associate Consultant Developer at Oracle. I build agentic automation on enterprise billing systems with Codex and LangGraph, and ship full-stack products with React, Node.js and FastAPI.",
   status: "Open to SDE-1 and AI engineering roles · Hyderabad, Bengaluru or remote",
   email: "siripuramakash2005@gmail.com",
   resume: "https://drive.google.com/file/d/1HQtgjVaGF-j7RmHRoow5oWVXwp9M8smB/view?usp=drive_link",
@@ -38,8 +40,8 @@ export const work = [
     did: [
       "Built an internal Codex plugin with custom skills that configures 400+ C2M components end to end through the platform's web services.",
       "Built a LangGraph-based automation extension for C2M / MTM that reduced process execution time by 80% in a high-volume enterprise environment.",
-      "Restructured batch pipelines for billing cycles and customer-data integrations in 4GL and Groovy, reducing manual work in CRM workflows.",
     ],
+    more: ["Restructured batch pipelines for billing cycles and customer-data integrations in 4GL and Groovy, reducing manual work in CRM workflows."],
     results: [
       ["Days → ~1 hr", "full configuration"],
       ["400+", "components configured"],
@@ -55,7 +57,7 @@ export const work = [
         ["Configured utility", "400+ components, end to end"],
       ],
     },
-    footnote: "Internal Oracle work, described at a high level without proprietary detail.",
+    footnote: "Internal Oracle work, described at a high level. Now building: a React Flow visual rate builder.",
     links: [],
   },
   {
@@ -91,6 +93,7 @@ export const work = [
   {
     slug: "eduwave",
     tag: "Hackathon · 1st of 30+ teams",
+    compact: true,
     name: "EduWave",
     oneLiner:
       "An education platform with live video classes, automated quizzes, personalised learning paths and a Gemini study assistant. 1st place among 30+ teams at EPITOME'24.",
@@ -113,6 +116,7 @@ export const work = [
   {
     slug: "bob",
     tag: "Hackathon · 3rd of 60+ teams",
+    compact: true,
     name: "Bob",
     oneLiner:
       "A decentralised data marketplace on Solana with micro-transactions at about 0.000005 SOL each, built in 36 hours. 3rd place among 60+ teams at Innovathon 2.0 (VNR VJIET).",
@@ -143,12 +147,13 @@ export const projects = [
   ["HerCycleDiary", "Menstrual health tracker with cycle prediction, analytics and a Gemini guidance assistant.", "React · Node.js · Gemini", "https://github.com/akashsiripuram/HerCycleDiary"],
   ["Flip for SOL", "On-chain coin-flip game on Solana devnet with Phantom and Backpack wallets.", "React · Solana", "https://github.com/akashsiripuram/flip-for-sol"],
   ["Orbity", "Real-time multi-room chat with low-latency WebSocket broadcast.", "React · Node.js · WebSockets", "https://github.com/akashsiripuram/Orbity", "https://orbity-teal.vercel.app/"],
-].map(([name, what, tech, code, live]) => ({ name, what, tech, code, live }));
+].map(([name, what, tech, code, live]) => ({ name, what, tech, code, live, featured: ["Spur Chat", "Nexus", "CivicSphere"].includes(name) }));
 
 export const jobs = [
   {
     org: "Oracle",
     role: "Associate Consultant Developer",
+    summary: "Built the Codex agent that configures 400+ C2M components; configure tariffs and billing rules for the eThekwini utility project.",
     when: "Jul 2026 – now",
     where: "Hyderabad",
     did: [
@@ -161,6 +166,7 @@ export const jobs = [
   {
     org: "Oracle",
     role: "Project Intern",
+    summary: "Built the LangGraph automation that cut C2M / MTM process time by 80%.",
     when: "Jan – Jul 2026",
     where: "Hyderabad",
     did: [
@@ -171,6 +177,7 @@ export const jobs = [
   {
     org: "Digital Guruji",
     role: "Full Stack Developer Intern",
+    summary: "Shipped 3+ production MERN apps with REST APIs and Gemini integrations.",
     when: "Sep 2024 – Feb 2025",
     where: "Remote",
     did: [
