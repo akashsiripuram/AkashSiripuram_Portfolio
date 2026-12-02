@@ -2,63 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --paper: 247 245 240;
+  --surface: 255 255 255;
+  --ink: 22 22 20;
+  --muted: 98 96 90;
+  --line: 222 219 210;
+  --accent: 184 64 20;
+  --accent-ink: 255 255 255;
+  color-scheme: light;
+}
+.dark {
+  --paper: 17 17 15;
+  --surface: 27 27 24;
+  --ink: 236 234 228;
+  --muted: 163 160 152;
+  --line: 52 51 47;
+  --accent: 248 140 86;
+  --accent-ink: 24 16 10;
+  color-scheme: dark;
+}
+
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
-  }
-  
-  body {
-    overflow-x: hidden;
-  }
-  
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.3);
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.5);
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; overflow-x: hidden; }
+  ::selection { background: rgb(var(--accent) / 0.25); }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
 }
 
-/* Engineering dot grid */
-.bg-tech-grid {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
-  background-size: 28px 28px;
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors; }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-ink/85; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:border-ink/40; }
+  .link { @apply underline decoration-line underline-offset-4 transition-colors hover:decoration-accent; }
+  .chip { @apply rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted; }
 }
 
-.dark .bg-tech-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Subtle line grid */
-.bg-line-grid {
-  background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.dark .bg-line-grid {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: reveal 0.6s ease both; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 }
