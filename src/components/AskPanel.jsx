@@ -114,7 +114,7 @@ export default function AskPanel({ open, onClose, pending }) {
               <Icon name="chat" className="text-brand" /> Ask about {me.short}
             </h2>
             <p className="mt-0.5 font-mono text-[11px] text-soft">
-              {offline ? "search mode · answers from this site" : "AI · answers only from this site"}
+              {offline ? "instant answers · from this site" : "AI · answers only from this site"}
             </p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="grid size-11 place-items-center rounded-full text-soft hover:text-text">

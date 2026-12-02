@@ -60,37 +60,91 @@ export function factSheet() {
 }
 
 // ---------- offline search (used when /api/ask is unavailable) ----------
+// A small keyword search with typo tolerance. It's the fallback when the AI
+// isn't configured, so it handles the common recruiter questions well:
+// "tell me about him", skills, projects, hackathons, availability.
+
 const IGNORE = new Set(
-  "a an and are about any as at be been by can could did do does for from had has have he her him his how i in is it its know me my of on or please tell than that the their them there they this to used was were what when where which who why will with would you your akash siripuram".split(" ")
+  "a an and are about any as at be been by can could did do does for from get give had has have he her him his how i in is it its know list me my of on or please share show tell than that the their them there they this to used was were what when where which who whom why will with would you your akash siripuram".split(" ")
 );
 const RELATED = {
   ai: ["agent", "agents", "agentic", "langgraph", "langchain", "rag", "codex", "llm", "gemini"],
   agent: ["agents", "agentic", "langgraph", "codex"],
   agents: ["agent", "agentic", "langgraph", "codex"],
   oracle: ["c2m", "codex", "langgraph"],
+  work: ["oracle", "developer", "intern"],
+  experience: ["oracle", "intern", "developer"],
   hire: ["roles", "open", "email"],
   hiring: ["roles", "open", "email"],
   job: ["roles", "open"],
   available: ["roles", "open"],
   availability: ["roles", "open"],
   contact: ["email", "linkedin"],
-  won: ["hackathon", "place"],
-  win: ["hackathon", "place"],
-  wins: ["hackathon", "place"],
-  awards: ["hackathon", "place", "certification"],
+  won: ["hackathon", "hackathons", "place"],
+  win: ["hackathon", "hackathons", "place"],
+  wins: ["hackathon", "hackathons", "place"],
+  awards: ["hackathon", "hackathons", "place", "certification"],
+  achievements: ["hackathon", "hackathons", "place", "400+", "80%"],
   college: ["cgpa", "education"],
   education: ["cgpa", "college"],
+  study: ["cgpa", "college"],
   frontend: ["react", "next.js"],
   backend: ["node.js", "express", "fastapi"],
+  projects: ["tubegpt", "eduwave", "bob", "code"],
   resume: ["resume"],
   cv: ["resume"],
 };
 
-const words = (s) => s.toLowerCase().replace(/[^a-z0-9.+#-]+/g, " ").split(" ").filter((w) => w && !IGNORE.has(w));
-const hasWord = (hay, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.+#]/g, "\\$&")}([^a-z0-9]|$)`).test(hay);
+// Questions asking for a general introduction rather than a specific topic.
+const OVERVIEW = /\b(about|who|introduce|introduction|summary|summari[sz]e|overview|background|profile|himself|bio)\b/i;
 
-export function search(question, limit = 3) {
-  const asked = words(question);
+const tokenize = (s) => s.toLowerCase().replace(/[^a-z0-9.+#%-]+/g, " ").split(" ").filter(Boolean);
+const hasWord = (hay, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.+#%]/g, "\\$&")}([^a-z0-9]|$)`).test(hay);
+
+// Levenshtein distance, stopping early once it exceeds `max`.
+function distance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      best = Math.min(best, cur[j]);
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+let vocabulary;
+function vocab() {
+  if (!vocabulary) {
+    vocabulary = new Set(Object.keys(RELATED));
+    for (const f of facts()) for (const t of tokenize(`${f.section} ${f.text}`)) if (t.length >= 3) vocabulary.add(t);
+  }
+  return vocabulary;
+}
+
+// Fix small typos ("hackathns", "langgrph") by snapping to the closest known word.
+function correct(word) {
+  const known = vocab();
+  if (word.length < 4 || known.has(word)) return word;
+  const max = word.length >= 7 ? 2 : 1;
+  let best = word;
+  let bestD = max + 1;
+  for (const k of known) {
+    const d = distance(word, k, max);
+    if (d < bestD) [best, bestD] = [k, d];
+  }
+  return best;
+}
+
+const askedWords = (q) => tokenize(q).filter((w) => !IGNORE.has(w)).map(correct);
+
+export function search(question, limit = 4) {
+  const asked = askedWords(question);
   const scored = facts().map((f) => {
     const hay = `${f.section} ${f.text}`.toLowerCase();
     let score = 0;
@@ -102,16 +156,103 @@ export function search(question, limit = 3) {
   });
   const top = Math.max(0, ...scored.map((f) => f.score));
   if (top < 2) return [];
-  return scored
-    .filter((f) => f.score >= Math.max(2, top * 0.6) && f.section !== "About")
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit);
+  const hits = scored.filter((f) => f.score >= Math.max(2, top * 0.6) && f.section !== "About").sort((a, b) => b.score - a.score);
+  // When the best answers all come from one section (e.g. every hackathon), show that whole section.
+  const sameSection = hits.length && hits.slice(0, limit).every((h) => h.section === hits[0].section);
+  return hits.slice(0, sameSection ? Math.max(limit, 5) : limit);
 }
 
+function overview() {
+  return [
+    `${me.name} is an ${me.title} at ${me.org}, based in ${me.city}. He builds AI agents and automation on enterprise billing systems, and full-stack products with React, Node.js and FastAPI.`,
+    "",
+    "Highlights:",
+    ...numbers.map((x) => `• ${x.n}: ${x.text.replace(/\bI\b/g, "he").replace(/\bmy\b/g, "his")}`),
+    "",
+    `${me.status}. Email: ${me.email}`,
+  ].join("\n");
+}
+
+// Ready-made answers for the broad topics recruiters ask about most.
+const TOPICS = [
+  {
+    words: ["ai", "agent", "agents", "agentic", "llm", "llms", "genai", "rag"],
+    answer: () =>
+      [
+        "Yes. AI agents are his main focus:",
+        ...work.filter((w) => /agent|rag|langgraph/i.test(w.oneLiner + w.did.join(" "))).map((w) => `• ${w.name}: ${w.oneLiner}`),
+        `• Tools: ${stack[0][1]}`,
+      ].join("\n"),
+  },
+  {
+    words: ["skills", "skill", "stack", "tech", "technologies", "tools", "languages"],
+    answer: () => ["His skills:", ...stack.map(([group, items]) => `• ${group}: ${items}`)].join("\n"),
+  },
+  {
+    words: ["projects", "project", "built", "build", "portfolio", "products"],
+    answer: () =>
+      [
+        "Main projects:",
+        ...work.map((w) => `• ${w.name}: ${w.results.map(([a, b]) => `${a} ${b}`).join(", ")} (${w.tag})`),
+        `Also: ${projects.map((p) => p.name).join(", ")}.`,
+      ].join("\n"),
+  },
+  {
+    words: ["experience", "worked", "jobs", "job", "career", "internship", "internships", "roles"],
+    exclude: ["open", "new", "hiring", "hire", "available", "looking"],
+    answer: () => ["Experience:", ...jobs.map((j) => `• ${j.role}, ${j.org} (${j.when}): ${j.summary}`)].join("\n"),
+  },
+  {
+    words: ["contact", "email", "reach", "phone", "linkedin"],
+    answer: () => `Email ${me.email}, or find him on LinkedIn (${me.linkedin}) and GitHub (${me.github}).`,
+  },
+];
+
+function topicAnswer(question) {
+  const raw = tokenize(question);
+  const asked = new Set([...raw, ...raw.map(correct)]);
+  // A specific term (e.g. "LangGraph") means the visitor wants detail, not the overview list.
+  const specific = askedWords(question).filter((w) => !TOPICS.some((t) => t.words.includes(w)));
+  if (specific.some((w) => vocab().has(w))) return null;
+  const topic = TOPICS.find((t) => t.words.some((w) => asked.has(w)) && !(t.exclude || []).some((w) => asked.has(w)));
+  return topic ? topic.answer() : null;
+}
+
+// Drop hits that mostly repeat an earlier one (the Oracle work is described in several places).
+function dedupe(hits) {
+  const kept = [];
+  for (const h of hits) {
+    const w = new Set(tokenize(h.text).filter((t) => t.length > 3));
+    const repeat = kept.some((k) => {
+      const kw = new Set(tokenize(k.text).filter((t) => t.length > 3));
+      const shared = [...w].filter((t) => kw.has(t)).length;
+      return shared / Math.min(w.size, kw.size) > 0.6;
+    });
+    if (!repeat) kept.push(h);
+  }
+  return kept;
+}
+
+// Words in the question the site never mentions, e.g. "kubernetes".
+const unknownTerms = (question) =>
+  askedWords(question).filter((w) => w.length >= 3 && !vocab().has(w) && !TOPICS.some((t) => t.words.includes(w)) && !/^\d+$/.test(w));
+
 export function searchAnswer(question) {
-  const hits = search(question);
+  if (/^\s*(hi|hii+|hello|hey|hola|namaste|good (morning|afternoon|evening))\b/i.test(question) && askedWords(question).length <= 1) {
+    return `Hi! I can tell you about ${me.short}'s work at Oracle, his AI projects, hackathon wins, skills or availability. What would you like to know?`;
+  }
+  // General "about him" questions get the introduction, unless they name something on the site.
+  const namesSomething = askedWords(question).some((w) => vocab().has(w));
+  if (!namesSomething && (OVERVIEW.test(question) || askedWords(question).length === 0)) return overview();
+  const missing = unknownTerms(question);
+  if (missing.length && !search(question).length) {
+    return [`I don't see “${missing.join(" ")}” mentioned on this site. Here's what he works with:`, ...stack.map(([g, items]) => `• ${g}: ${items}`), "", `For anything else, email ${me.email}.`].join("\n");
+  }
+  const topic = topicAnswer(question);
+  if (topic) return topic;
+  const hits = dedupe(search(question, 6)).slice(0, 4);
   if (!hits.length) {
-    return `I couldn't find that on this site. Try asking about his work at Oracle, his AI projects, hackathons, skills or availability — or email ${me.email}.`;
+    return `I couldn't find that on this site. Try asking about his work at Oracle, his AI projects, hackathons, skills or availability, or email ${me.email}.`;
   }
   return hits.map((h) => `• ${h.text}`).join("\n");
 }
