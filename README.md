@@ -6,25 +6,12 @@ Case studies of my work plus **Ask my portfolio**, a chat that answers recruiter
 
 Built with React, Vite and Tailwind CSS v4, deployed on Vercel.
 
-## Design
-
-A blueprint identity drawn from the work itself: configuring systems out of connected components.
-Light mode is drafting paper with ultramarine linework; dark mode is blueprint navy. One typeface
-(Schibsted Grotesk), amber only for live signals, rules instead of card grids.
-
 ## Features
 
-- **Scroll story**: the career drawn as a metro map on a blueprint panel that stays pinned while
-  chapters scroll past (CVR, hackathon wins, Digital Guruji, TubeGPT, Oracle intern, Oracle today).
-  Each chapter lights its station and draws the line to it, ending at a dashed "Your team?" station
-  with the hire buttons. Pinned beside the text on desktop, along the top on phones. Chapters live
-  in `story` in `src/content/site.js`.
-- **Bold blueprint hero**: the headline set very large on a navy drafting grid, with a question box
-  for the chat and the four headline numbers.
-- **Agent graph** (Oracle case study): an interactive, draggable node graph of the Codex agent that
-  configures 400+ C2M components. Labelled as an illustration.
-- **Ask about me**: a chat panel (bottom sheet on phones, drawer on desktop) that answers with Claude
-  from this page's facts only, with an offline fallback. Press `/`.
+- **Agent replay**: an animated, clearly labelled illustration in the hero of the Codex agent configuring 400+ Oracle C2M components (days of work down to about an hour)
+- **Ask my portfolio**: a search-style ask bar in the hero opens a chat panel (bottom sheet on phones, drawer on desktop). It answers with Claude using only this site's facts, and falls back to an offline search when the API isn't available. Shortcut: press `/`
+- **Case studies**: problem, what I did and results for Oracle and TubeGPT, with step diagrams that swipe on phones; compact cards for hackathon wins
+- Light and dark themes, scroll-reveal motion that respects reduced-motion settings, and a mobile-first layout
 
 ## Editing content
 
