@@ -1,9 +1,7 @@
 import { useState } from "react";
-import Icon from "./Icon.jsx";
 import { me } from "../content/site.js";
 
-// Copies the email address, for visitors without a mail app set up.
-function CopyEmail() {
+export default function Contact() {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
@@ -15,45 +13,37 @@ function CopyEmail() {
     }
   }
   return (
-    <button type="button" onClick={copy} className="btn btn-line" aria-live="polite">
-      {copied ? "Copied ✓" : "Copy email"}
-    </button>
-  );
-}
-
-export default function Contact() {
-  return (
-    <footer id="contact" className="border-t border-rule bg-card">
-      <div className="container-page py-16 sm:py-24" data-reveal>
-        <p className="label">Contact</p>
-        <h2 className="mt-3 max-w-3xl font-serif text-3xl font-semibold tracking-tight sm:text-5xl">
-          Hiring for an SDE or AI engineering role? Let&apos;s talk.
-        </h2>
-        <a
-          href={`mailto:${me.email}`}
-          className="mt-8 inline-flex max-w-full items-center gap-3 font-serif text-xl break-all text-brand underline decoration-brand/30 underline-offset-8 hover:decoration-brand sm:text-3xl"
-        >
-          <Icon name="mail" size={24} /> {me.email}
+    <div>
+      <p className="measure text-xl font-medium sm:text-2xl">Hiring for an SDE or AI engineering role? I&apos;d like to hear about it.</p>
+      <p className="mt-5 font-mono sm:text-lg">
+        <a href={`mailto:${me.email}`} className="term-link break-all">
+          {me.email}
         </a>
-        <p className="mt-10 flex flex-wrap gap-3">
-          <a href={me.resume} target="_blank" rel="noreferrer" className="btn btn-solid">
-            View resume <Icon name="arrow" />
-          </a>
-          <CopyEmail />
-          <a href={me.linkedin} target="_blank" rel="noreferrer" className="btn btn-line">
-            <Icon name="linkedin" /> LinkedIn
-          </a>
-          <a href={me.github} target="_blank" rel="noreferrer" className="btn btn-line">
-            <Icon name="github" /> GitHub
-          </a>
-          <a href={me.leetcode} target="_blank" rel="noreferrer" className="btn btn-line">
-            <Icon name="code" /> LeetCode
-          </a>
-        </p>
-        <p className="mt-16 text-sm text-soft">
-          © {new Date().getFullYear()} {me.name} · {me.city}
-        </p>
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a href={me.resume} target="_blank" rel="noreferrer" className="key key-main">
+          ./resume.pdf
+        </a>
+        <button type="button" onClick={copy} aria-live="polite" className="key key-alt">
+          {copied ? "copied ✓" : "copy email"}
+        </button>
       </div>
-    </footer>
+      <dl className="mt-8 space-y-1.5 font-mono text-sm">
+        {[
+          ["linkedin", me.linkedin],
+          ["github", me.github],
+          ["leetcode", me.leetcode],
+        ].map(([k, v]) => (
+          <div key={k} className="flex gap-4">
+            <dt className="w-20 shrink-0 text-dim">{k}</dt>
+            <dd className="min-w-0">
+              <a href={v} target="_blank" rel="noreferrer" className="term-link break-all">
+                {v.replace(/^https:\/\/(www\.)?/, "")}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

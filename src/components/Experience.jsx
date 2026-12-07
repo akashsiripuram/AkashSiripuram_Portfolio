@@ -1,23 +1,30 @@
-import { jobs } from "../content/site.js";
+import { jobs, clubs } from "../content/site.js";
 
-// One line per role. Detailed bullets stay in site.js for the assistant,
-// so the page doesn't repeat the case studies.
+// Experience as a log, newest first.
 export default function Experience() {
   return (
-    <ol className="relative space-y-8 border-l border-rule pl-6 sm:pl-8">
-      {jobs.map((j, i) => (
-        <li key={j.role + j.when} data-reveal className="relative">
-          <span
-            aria-hidden="true"
-            className={`absolute top-2 -left-[1.95rem] size-3 rounded-full border-2 border-bg sm:-left-[2.45rem] ${i === 0 ? "bg-brand" : "bg-rule"}`}
-          />
-          <p className="font-mono text-xs text-soft">{j.when}</p>
-          <h3 className="mt-1 text-lg font-semibold">
-            {j.role} <span className="font-normal text-soft">· {j.org}</span>
-          </h3>
-          <p className="mt-1 max-w-2xl leading-relaxed text-soft">{j.summary}</p>
-        </li>
+    <div className="space-y-6">
+      {jobs.map((j) => (
+        <div key={j.role + j.when} className="grid gap-x-6 gap-y-1 sm:grid-cols-[11rem_1fr]">
+          <p className="tabular font-mono text-sm text-amber sm:pt-0.5">[{j.when}]</p>
+          <div>
+            <p className="font-medium">
+              {j.role} <span className="text-dim">at</span> {j.org}
+            </p>
+            <ul className="measure mt-1.5 space-y-1 text-dim">
+              {j.did.slice(0, 2).map((d) => (
+                <li key={d} className="relative pl-4 before:absolute before:left-0 before:font-mono before:text-green before:content-['-']">
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       ))}
-    </ol>
+      <div className="grid gap-x-6 gap-y-1 sm:grid-cols-[11rem_1fr]">
+        <p className="font-mono text-sm text-amber">[community]</p>
+        <p className="text-dim">{clubs.map((c) => `${c.role}, ${c.org}`).join("; ")}</p>
+      </div>
+    </div>
   );
 }

@@ -8,10 +8,15 @@ Built with React, Vite and Tailwind CSS v4, deployed on Vercel.
 
 ## Features
 
-- **Agent replay**: an animated, clearly labelled illustration in the hero of the Codex agent configuring 400+ Oracle C2M components (days of work down to about an hour)
-- **Ask my portfolio**: a search-style ask bar in the hero opens a chat panel (bottom sheet on phones, drawer on desktop). It answers with Claude using only this site's facts, and falls back to an offline search when the API isn't available. Shortcut: press `/`
-- **Case studies**: problem, what I did and results for Oracle and TubeGPT, with step diagrams that swipe on phones; compact cards for hackathon wins
-- Light and dark themes, scroll-reveal motion that respects reduced-motion settings, and a mobile-first layout
+The whole page is one terminal session: each section is a command and its output.
+
+- `whoami` types itself once on load, then shows the intro, resume and email.
+- `cat highlights.txt`, `ls projects/` (click a project to expand its README), `cat experience.log`,
+  `cat achievements.txt`, `skills --list` and `contact`.
+- **A live prompt** at the end: visitors can type `help`, `projects`, `resume`, `contact` and other
+  commands, or ask a question in plain English. Questions are answered by Claude using only this
+  page's facts (`api/ask.js`), with a built-in search as fallback. Arrow keys recall earlier commands.
+- IBM Plex Mono for commands, IBM Plex Sans for paragraphs, so long text stays easy to read.
 
 ## Editing content
 

@@ -1,136 +1,62 @@
-import { useCallback, useEffect, useState } from "react";
-import Nav from "./components/Nav.jsx";
-import Hero from "./components/Hero.jsx";
-import Section from "./components/Section.jsx";
-import CaseStudy from "./components/CaseStudy.jsx";
-import CompactCase from "./components/CompactCase.jsx";
-import Projects from "./components/Projects.jsx";
-import AskPanel from "./components/AskPanel.jsx";
+import TopBar from "./components/TopBar.jsx";
+import Whoami from "./components/Whoami.jsx";
+import Block from "./components/Block.jsx";
+import Highlights from "./components/Highlights.jsx";
+import { FeaturedProjects, OtherProjects } from "./components/Projects.jsx";
 import Experience from "./components/Experience.jsx";
-import Credentials from "./components/Credentials.jsx";
+import { Achievements, Skills } from "./components/Achievements.jsx";
+import Shell from "./components/Shell.jsx";
 import Contact from "./components/Contact.jsx";
-import Icon from "./components/Icon.jsx";
-import { AskContext } from "./lib/ask.js";
-import { me, work } from "./content/site.js";
+import { me } from "./content/site.js";
 
-// Floating shortcut to the Ask panel, shown once the hero is off screen.
-function AskButton({ onOpen, hidden }) {
-  const [pastHero, setPastHero] = useState(false);
-  useEffect(() => {
-    const hero = document.getElementById("top");
-    const footer = document.getElementById("contact");
-    const onScreen = new Set();
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) e.isIntersecting ? onScreen.add(e.target.id) : onScreen.delete(e.target.id);
-      setPastHero(onScreen.size === 0);
-    });
-    [hero, footer].forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  const show = pastHero && !hidden;
-  return (
-    <button
-      type="button"
-      onClick={() => onOpen()}
-      tabIndex={show ? 0 : -1}
-      aria-hidden={!show}
-      className={`fixed right-4 bottom-5 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-text px-5 text-sm font-medium text-bg shadow-lg transition sm:right-6 ${
-        show ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
-      }`}
-    >
-      <Icon name="chat" /> Ask about {me.short}
-    </button>
-  );
-}
-
-// Reveals elements marked data-reveal as they scroll into view. The "js" class
-// is added first so content stays visible if JavaScript never runs.
-function useReveal() {
-  useEffect(() => {
-    document.documentElement.classList.add("js");
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px" }
-    );
-    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
-
+// The whole page is one terminal session inside a window: each section is a
+// command and its output, ending with a live prompt visitors can type into.
 export default function App() {
-  useReveal();
-  const [askOpen, setAskOpen] = useState(false);
-  const [pending, setPending] = useState(null);
-
-  // Open the panel, optionally sending a question straight away.
-  const openAsk = useCallback((question) => {
-    if (typeof question === "string" && question.trim()) setPending({ text: question, id: Date.now() });
-    setAskOpen(true);
-  }, []);
-  const closeAsk = useCallback(() => setAskOpen(false), []);
-
-  // Shortcuts: "/" opens the panel; a #ask link (e.g. shared URL) opens it too.
-  useEffect(() => {
-    const onKey = (e) => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
-      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) {
-        e.preventDefault();
-        openAsk();
-      }
-    };
-    const onHash = () => window.location.hash === "#ask" && openAsk();
-    onHash();
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("hashchange", onHash);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("hashchange", onHash);
-    };
-  }, [openAsk]);
-
   return (
-    <AskContext.Provider value={openAsk}>
-      <a
-        href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-text focus:px-4 focus:py-2 focus:text-bg"
-      >
-        Skip to work
+    <>
+      <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-green focus:px-4 focus:py-2 focus:text-bg">
+        Skip to projects
       </a>
-      <Nav />
-      <main>
-        <Hero />
-        <Section id="work" label="Selected work" title="Case studies" lead="Production work at Oracle first, then products I've shipped.">
-          {work
-            .filter((w) => !w.compact)
-            .map((item, i) => (
-              <CaseStudy key={item.slug} item={item} number={i + 1} />
-            ))}
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {work
-              .filter((w) => w.compact)
-              .map((item) => (
-                <CompactCase key={item.slug} item={item} />
-              ))}
+      <TopBar />
+      <main className="page py-6 sm:py-10">
+        <div className="overflow-hidden rounded-lg border border-line bg-[#12171d] shadow-[0_30px_80px_-40px_rgb(0_0_0/0.9)]">
+          <div className="flex items-center gap-2 border-b border-line bg-panel px-4 py-2.5" aria-hidden="true">
+            <span className="size-3 rounded-full bg-[#ff5f57]" />
+            <span className="size-3 rounded-full bg-[#febc2e]" />
+            <span className="size-3 rounded-full bg-[#28c840]" />
+            <span className="ml-3 truncate font-mono text-xs text-dim">akash@portfolio: ~ (zsh)</span>
           </div>
-          <Projects />
-        </Section>
-        <Section id="experience" label="Experience" title="Where I've worked">
-          <Experience />
-        </Section>
-        <Section id="credentials" label="Credentials" title="Wins and education">
-          <Credentials />
-        </Section>
+          <Whoami />
+          <Block id="highlights" command="cat highlights.txt">
+            <Highlights />
+          </Block>
+          <Block id="projects" command="ls projects/">
+            <FeaturedProjects />
+            <p className="mt-8 font-mono text-sm text-dim">$ ls side-projects/</p>
+            <div className="mt-3">
+              <OtherProjects />
+            </div>
+          </Block>
+          <Block id="experience" command="cat experience.log">
+            <Experience />
+          </Block>
+          <Block id="achievements" command="cat achievements.txt">
+            <Achievements />
+          </Block>
+          <Block id="skills" command="skills --list">
+            <Skills />
+          </Block>
+          <Block id="contact" command="contact">
+            <Contact />
+          </Block>
+          <Block id="shell" command="# your turn: type a command or ask a question">
+            <Shell />
+          </Block>
+        </div>
+        <p className="mt-6 text-center font-mono text-xs text-dim">
+          {me.name} · {me.city}
+        </p>
       </main>
-      <Contact />
-      <AskButton onOpen={openAsk} hidden={askOpen} />
-      <AskPanel open={askOpen} onClose={closeAsk} pending={pending} />
-    </AskContext.Provider>
+    </>
   );
 }
