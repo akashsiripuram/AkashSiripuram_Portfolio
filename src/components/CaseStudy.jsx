@@ -1,6 +1,9 @@
 // A case study laid out like a spec sheet: the story on the left at reading
 // width, the facts (results, stack, links) in a narrow column on the right.
-// The TubeGPT pipeline is a real sequence, so its steps are numbered.
+// The TubeGPT pipeline is a real sequence, so its steps are numbered; the Oracle
+// study includes the interactive agent graph.
+import AgentGraph from "./AgentGraph.jsx";
+
 export default function CaseStudy({ item }) {
   const { slug, tag, name, oneLiner, problem, did, results, tech, flow, footnote } = item;
   return (
@@ -19,6 +22,11 @@ export default function CaseStudy({ item }) {
             </li>
           ))}
         </ul>
+        {slug === "oracle" && (
+          <div className="mt-8">
+            <AgentGraph />
+          </div>
+        )}
         {flow && flow.label === "Retrieval pipeline" && (
           <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-5">
             {flow.steps.map(([step, detail], i) => (

@@ -14,13 +14,17 @@ Light mode is drafting paper with ultramarine linework; dark mode is blueprint n
 
 ## Features
 
-- **Agent graph** (hero): an interactive node graph of the Codex agent built at Oracle. A signal runs
-  once from the brief, through the Codex plugin, out to rate schedules, tariffs, business rules and batch
-  jobs, into a configured utility where the count reaches 400+. Nodes can be dragged; "Run again" replays
-  it. Labelled as an illustration; reduced-motion visitors see the finished state.
-- **Ask about me**: a question box under the hero and a chat panel (bottom sheet on phones, drawer on
-  desktop) that answers with Claude from this page's facts only, with an offline fallback. Press `/`.
-- **Work as spec sheets**: the story at reading width beside a column of results, stack and links.
+- **Scroll story**: the career drawn as a metro map on a blueprint panel that stays pinned while
+  chapters scroll past (CVR, hackathon wins, Digital Guruji, TubeGPT, Oracle intern, Oracle today).
+  Each chapter lights its station and draws the line to it, ending at a dashed "Your team?" station
+  with the hire buttons. Pinned beside the text on desktop, along the top on phones. Chapters live
+  in `story` in `src/content/site.js`.
+- **Bold blueprint hero**: the headline set very large on a navy drafting grid, with a question box
+  for the chat and the four headline numbers.
+- **Agent graph** (Oracle case study): an interactive, draggable node graph of the Codex agent that
+  configures 400+ C2M components. Labelled as an illustration.
+- **Ask about me**: a chat panel (bottom sheet on phones, drawer on desktop) that answers with Claude
+  from this page's facts only, with an offline fallback. Press `/`.
 
 ## Editing content
 

@@ -4,8 +4,8 @@ import { me } from "../content/site.js";
 import { useAsk } from "../lib/ask.js";
 
 const LINKS = [
-  ["#work", "Work"],
-  ["#experience", "Experience"],
+  ["#story", "Story"],
+  ["#work", "Projects"],
   ["#contact", "Contact"],
 ];
 

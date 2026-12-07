@@ -85,3 +85,14 @@
   background-size: 24px 24px;
   background-position: -1px -1px;
 }
+
+/* Blueprint panel: always navy with a pale grid, in light and dark mode alike.
+   Used for the hero and the pinned career map. */
+@utility drafting-grid-dark {
+  background-color: #0e1630;
+  background-image:
+    linear-gradient(#18244a 1px, transparent 1px),
+    linear-gradient(90deg, #18244a 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}

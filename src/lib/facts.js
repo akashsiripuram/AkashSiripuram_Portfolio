@@ -24,11 +24,13 @@ export function facts() {
   numbers.forEach((x) => add("Highlights", "top", `${x.n}: ${x.text}.`));
 
   work.forEach((w) => {
-    add(w.name, w.slug, `${w.name} (${w.tag}): ${w.oneLiner}`);
-    add(w.name, w.slug, `The problem ${w.name} solves: ${w.problem}`);
-    [...w.did, ...(w.more || [])].forEach((d) => add(w.name, w.slug, d));
-    add(w.name, w.slug, `${w.name} results: ${w.results.map(([a, b]) => `${a} ${b}`).join("; ")}. Tech: ${w.tech.join(", ")}.`);
-    w.links.forEach(([label, href]) => add(w.name, w.slug, `${w.name} ${label.toLowerCase()}: ${href}`));
+    // Hackathon builds are told in the story rather than as case studies.
+    const anchor = w.compact ? "story" : w.slug;
+    add(w.name, anchor, `${w.name} (${w.tag}): ${w.oneLiner}`);
+    add(w.name, anchor, `The problem ${w.name} solves: ${w.problem}`);
+    [...w.did, ...(w.more || [])].forEach((d) => add(w.name, anchor, d));
+    add(w.name, anchor, `${w.name} results: ${w.results.map(([a, b]) => `${a} ${b}`).join("; ")}. Tech: ${w.tech.join(", ")}.`);
+    w.links.forEach(([label, href]) => add(w.name, anchor, `${w.name} ${label.toLowerCase()}: ${href}`));
   });
   add("Current work", "oracle", `He is currently building ${building}.`);
 
@@ -38,17 +40,17 @@ export function facts() {
 
   jobs.forEach((j) => {
     const s = `${j.role}, ${j.org}`;
-    add(s, "experience", `${j.role} at ${j.org} (${j.where}), ${j.when}.`);
-    j.did.forEach((d) => add(s, "experience", d));
+    add(s, "story", `${j.role} at ${j.org} (${j.where}), ${j.when}.`);
+    j.did.forEach((d) => add(s, "story", d));
   });
-  clubs.forEach((c) => add(c.org, "experience", `${c.role} at ${c.org}, ${c.when}: ${c.what}`));
+  clubs.forEach((c) => add(c.org, "story", `${c.role} at ${c.org}, ${c.when}: ${c.what}`));
 
-  add("Hackathons", "credentials", `${wins.headline} entered.`);
-  wins.list.forEach((w) => add("Hackathons", "credentials", `${w.place} place at ${w.event} (${w.detail}), ${w.when}.`));
-  add("Education", "credentials", `${credentials.degree}, ${credentials.school}, ${credentials.years}, CGPA ${credentials.cgpa}.`);
-  add("Certification", "credentials", credentials.cert);
-  add("Competitive programming", "credentials", credentials.dsa);
-  stack.forEach(([group, items]) => add("Skills", "credentials", `${group}: ${items}.`));
+  add("Hackathons", "story", `${wins.headline} entered.`);
+  wins.list.forEach((w) => add("Hackathons", "story", `${w.place} place at ${w.event} (${w.detail}), ${w.when}.`));
+  add("Education", "story", `${credentials.degree}, ${credentials.school}, ${credentials.years}, CGPA ${credentials.cgpa}.`);
+  add("Certification", "story", credentials.cert);
+  add("Competitive programming", "story", credentials.dsa);
+  stack.forEach(([group, items]) => add("Skills", "story", `${group}: ${items}.`));
 
   return out;
 }

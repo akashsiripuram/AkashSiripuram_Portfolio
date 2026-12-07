@@ -224,3 +224,58 @@ export const starterQuestions = [
   "Which hackathons has he won?",
   "Is he open to new roles?",
 ];
+
+// The scroll story: career in order, one chapter per station on the map.
+// `station` is the map node a chapter lights up; `extra` lights branch nodes too.
+export const story = [
+  {
+    station: "cvr",
+    when: "2022",
+    title: "Computer science at CVR",
+    text: "Started a B.Tech in Computer Science and Engineering at CVR College of Engineering and got hooked on competitive programming: 1,100+ problems solved, LeetCode contest rating 1700. Later earned the OCI AI Foundations Associate certification.",
+    metric: ["9.18", "CGPA"],
+  },
+  {
+    station: "hack",
+    extra: ["eduwave", "bob"],
+    when: "2023 – 2025",
+    title: "Winning hackathons",
+    text: "Entered 10+ hackathons and won 5. 2nd at HackSphere (BITS Pilani), 1st of 30+ teams at EPITOME'24 with EduWave, an education platform with a Gemini study assistant, and 3rd of 60+ at Innovathon 2.0 with Bob, a Solana data marketplace.",
+    metric: ["5", "wins out of 10+"],
+  },
+  {
+    station: "guruji",
+    when: "Sep 2024 – Feb 2025",
+    title: "Shipping for real users",
+    text: "As a full-stack intern at Digital Guruji, shipped 3+ production apps on React, Node.js and MongoDB, from architecture to deployment, with REST APIs and Gemini integrations.",
+    metric: ["3+", "production apps"],
+  },
+  {
+    station: "tubegpt",
+    when: "Side project",
+    title: "TubeGPT: asking a video questions",
+    text: "Built a Chrome extension that answers questions about the YouTube video you're watching, grounded in its transcript: chunking, vector retrieval, a LangGraph agent, and answers streamed over SSE.",
+    metric: ["5-stage", "RAG pipeline"],
+  },
+  {
+    station: "intern",
+    when: "Jan – Jul 2026",
+    title: "Oracle: first agent in production",
+    text: "Joined Oracle as a project intern on Oracle Utilities C2M and built a LangGraph automation extension that cut process execution time by 80% in a high-volume enterprise environment.",
+    metric: ["−80%", "process time"],
+  },
+  {
+    station: "oracle",
+    when: "Jul 2026 – now",
+    title: "Oracle: days of work in an hour",
+    text: "As an Associate Consultant Developer, built a Codex plugin with custom skills that configures 400+ C2M components end to end through web services. A full configuration used to take days; now it takes about an hour.",
+    metric: ["400+", "components configured"],
+  },
+  {
+    station: "you",
+    when: "Next",
+    title: "Your team?",
+    text: "I'm looking for SDE-1 and AI engineering roles in Hyderabad, Bengaluru or remote. If you're building agents, developer tools or products that need someone who ships, let's talk.",
+    cta: true,
+  },
+];

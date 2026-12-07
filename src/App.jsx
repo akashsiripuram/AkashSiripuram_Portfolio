@@ -2,9 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import CaseStudy from "./components/CaseStudy.jsx";
-import { HackathonBuilds, SideProjects } from "./components/Projects.jsx";
-import Experience from "./components/Experience.jsx";
-import Recognition from "./components/Recognition.jsx";
+import Story from "./components/Story.jsx";
+import { SideProjects } from "./components/Projects.jsx";
 import Contact from "./components/Contact.jsx";
 import AskPanel from "./components/AskPanel.jsx";
 import { AskContext } from "./lib/ask.js";
@@ -52,26 +51,20 @@ export default function App() {
   return (
     <AskContext.Provider value={openAsk}>
       <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
-        Skip to my work
+        Skip to my projects
       </a>
       <Nav />
       <main>
         <Hero />
-        <Section id="work" title="Work">
+        <Story />
+        <Section id="work" title="Projects in detail">
           {work
             .filter((w) => !w.compact)
             .map((item) => (
               <CaseStudy key={item.slug} item={item} />
             ))}
-          <HackathonBuilds />
           <SideProjects />
-        </Section>
-        <Section id="experience" title="Experience">
-          <Experience />
-        </Section>
-        <Section id="credentials" title="Wins and education">
-          <Recognition />
-          <div className="h-16 sm:h-24" />
+          <div className="h-12 sm:h-20" />
         </Section>
       </main>
       <Contact />

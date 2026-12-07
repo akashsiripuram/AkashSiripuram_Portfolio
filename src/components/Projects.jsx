@@ -1,34 +1,7 @@
 import { useState } from "react";
-import { work, projects } from "../content/site.js";
+import { projects } from "../content/site.js";
 
-// Hackathon builds in a compact table, then side projects (3 shown, rest on request).
-export function HackathonBuilds() {
-  const builds = work.filter((w) => w.compact);
-  return (
-    <div className="border-t border-line py-12 sm:py-16">
-      <h3 className="text-2xl font-extrabold tracking-tight">Hackathon wins</h3>
-      <ul className="mt-6 divide-y divide-line border-y border-line">
-        {builds.map((b) => (
-          <li key={b.slug} id={b.slug} className="grid gap-x-8 gap-y-2 py-5 md:grid-cols-[10rem_1fr_11rem]">
-            <div>
-              <p className="text-lg font-bold">{b.name}</p>
-              <p className="text-sm font-semibold text-blue">{b.results[0][0]} {b.results[0][1]}</p>
-            </div>
-            <p className="measure text-ink-soft">{b.oneLiner}</p>
-            <p className="flex gap-5 md:flex-col md:gap-1 md:text-right">
-              {b.links.map(([label, href]) => (
-                <a key={href} href={href} target="_blank" rel="noreferrer" className="text-link py-1.5 md:py-0">
-                  {label}
-                </a>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
+// Side projects: three shown, the rest one click away.
 export function SideProjects() {
   const [all, setAll] = useState(false);
   const shown = all ? projects : projects.filter((p) => p.featured);
