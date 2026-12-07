@@ -6,12 +6,21 @@ Case studies of my work plus **Ask my portfolio**, a chat that answers recruiter
 
 Built with React, Vite and Tailwind CSS v4, deployed on Vercel.
 
+## Design
+
+A blueprint identity drawn from the work itself: configuring systems out of connected components.
+Light mode is drafting paper with ultramarine linework; dark mode is blueprint navy. One typeface
+(Schibsted Grotesk), amber only for live signals, rules instead of card grids.
+
 ## Features
 
-- **Agent replay**: an animated, clearly labelled illustration in the hero of the Codex agent configuring 400+ Oracle C2M components (days of work down to about an hour)
-- **Ask my portfolio**: a search-style ask bar in the hero opens a chat panel (bottom sheet on phones, drawer on desktop). It answers with Claude using only this site's facts, and falls back to an offline search when the API isn't available. Shortcut: press `/`
-- **Case studies**: problem, what I did and results for Oracle and TubeGPT, with step diagrams that swipe on phones; compact cards for hackathon wins
-- Light and dark themes, scroll-reveal motion that respects reduced-motion settings, and a mobile-first layout
+- **Agent graph** (hero): an interactive node graph of the Codex agent built at Oracle. A signal runs
+  once from the brief, through the Codex plugin, out to rate schedules, tariffs, business rules and batch
+  jobs, into a configured utility where the count reaches 400+. Nodes can be dragged; "Run again" replays
+  it. Labelled as an illustration; reduced-motion visitors see the finished state.
+- **Ask about me**: a question box under the hero and a chat panel (bottom sheet on phones, drawer on
+  desktop) that answers with Claude from this page's facts only, with an offline fallback. Press `/`.
+- **Work as spec sheets**: the story at reading width beside a column of results, stack and links.
 
 ## Editing content
 

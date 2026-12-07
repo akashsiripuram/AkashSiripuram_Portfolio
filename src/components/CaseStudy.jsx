@@ -1,64 +1,51 @@
-import Icon from "./Icon.jsx";
-import Flow from "./Flow.jsx";
-
-export default function CaseStudy({ item, number }) {
-  const { slug, tag, name, oneLiner, problem, did, results, tech, flow, footnote, links } = item;
+// A case study laid out like a spec sheet: the story on the left at reading
+// width, the facts (results, stack, links) in a narrow column on the right.
+// The TubeGPT pipeline is a real sequence, so its steps are numbered.
+export default function CaseStudy({ item }) {
+  const { slug, tag, name, oneLiner, problem, did, results, tech, flow, footnote } = item;
   return (
-    <article id={slug} data-reveal className="grid gap-8 border-t border-rule py-12 first:border-0 first:pt-0 sm:py-16 lg:grid-cols-12 lg:gap-12">
-      <header className="min-w-0 lg:col-span-5">
-        <p className="label">
-          <span className="text-brand">{String(number).padStart(2, "0")}</span> · {tag}
+    <article id={slug} className="grid gap-x-14 gap-y-8 border-t border-line py-12 sm:py-16 lg:grid-cols-12">
+      <div className="min-w-0 lg:col-span-8">
+        <p className="text-[0.95rem] font-semibold text-blue">{tag}</p>
+        <h3 className="mt-2 text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl">{name}</h3>
+        <p className="measure mt-4 text-lg">{oneLiner}</p>
+        <p className="measure mt-6 text-ink-soft">
+          <strong className="font-semibold text-ink">The problem.</strong> {problem}
         </p>
-        <h3 className="mt-3 font-serif text-2xl leading-tight font-semibold tracking-tight sm:text-4xl">{name}</h3>
-        <p className="mt-4 leading-relaxed text-soft sm:text-lg">{oneLiner}</p>
-
-        <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
-          {results.map(([value, what]) => (
-            <div key={what} className="border-l-2 border-brand pl-3">
-              <dt className="sr-only">{what}</dt>
-              <dd className="font-serif text-xl font-semibold sm:text-2xl">{value}</dd>
-              <dd className="text-xs text-soft">{what}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {links.length > 0 && (
-          <p className="mt-6 flex flex-wrap gap-3">
-            {links.map(([label, href]) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer" className="btn btn-line">
-                {label} <Icon name="arrow" />
-              </a>
-            ))}
-          </p>
-        )}
-      </header>
-
-      <div className="min-w-0 space-y-6 lg:col-span-7">
-        {flow && <Flow {...flow} />}
-        <p className="leading-relaxed">
-          <span className="label mr-2">Problem</span>
-          {problem}
-        </p>
-        <div>
-          <h4 className="label">What I did</h4>
-          <ul className="mt-2 space-y-2.5">
-            {did.map((d) => (
-              <li key={d} className="flex gap-3 leading-relaxed">
-                <span aria-hidden="true" className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-brand" />
-                {d}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <ul aria-label="Technologies" className="flex flex-wrap gap-2">
-          {tech.map((t) => (
-            <li key={t} className="tag">
-              {t}
+        <ul className="measure mt-5 space-y-3">
+          {did.map((d) => (
+            <li key={d} className="relative pl-5 text-ink-soft before:absolute before:top-[0.7em] before:left-0 before:h-0.5 before:w-2.5 before:bg-blue">
+              {d}
             </li>
           ))}
         </ul>
-        {footnote && <p className="text-xs text-soft">{footnote}</p>}
+        {flow && flow.label === "Retrieval pipeline" && (
+          <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-5">
+            {flow.steps.map(([step, detail], i) => (
+              <li key={step} className="bg-sheet px-4 py-3">
+                <span className="tabular text-sm font-bold text-blue">{i + 1}</span>
+                <p className="mt-1 text-[0.95rem] leading-tight font-semibold">{step}</p>
+                <p className="mt-0.5 text-sm leading-snug text-ink-soft">{detail}</p>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
+
+      <aside className="min-w-0 lg:col-span-4 lg:border-l lg:border-line lg:pl-8">
+        <dl className="space-y-5">
+          {results.map(([value, what]) => (
+            <div key={what}>
+              <dt className="tabular text-2xl font-extrabold tracking-tight">{value}</dt>
+              <dd className="text-sm text-ink-soft">{what}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-7 text-sm text-ink-soft">
+          <span className="font-semibold text-ink">Built with</span> {tech.join(", ")}
+        </p>
+        {footnote && <p className="mt-4 text-sm text-ink-soft">{footnote}</p>}
+      </aside>
     </article>
   );
 }

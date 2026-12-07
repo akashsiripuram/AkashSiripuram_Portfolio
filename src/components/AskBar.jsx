@@ -1,35 +1,25 @@
-import { useEffect, useState } from "react";
-import Icon from "./Icon.jsx";
+import { useState } from "react";
 import { useAsk } from "../lib/ask.js";
-import { starterQuestions } from "../content/site.js";
+import { me } from "../content/site.js";
 
-// Search-style box in the hero. Typing a question (or tapping a suggestion)
-// opens the Ask panel with it. The placeholder cycles through examples.
+// A question box under the hero. Asking opens the chat panel with the answer.
 export default function AskBar() {
   const openAsk = useAsk();
   const [text, setText] = useState("");
-  const [hint, setHint] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setHint((h) => (h + 1) % starterQuestions.length), 3200);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <form
-      className="rise rise-3 mt-8 max-w-xl"
+      className="mt-12 rounded-xl border border-line bg-sheet p-4 sm:p-5"
       onSubmit={(e) => {
         e.preventDefault();
         openAsk(text);
         setText("");
       }}
     >
-      <label htmlFor="ask-bar" className="label">
-        Ask my portfolio · AI
+      <label htmlFor="ask-bar" className="block font-semibold">
+        Short on time? Ask about my work.
       </label>
-      <div className="mt-2 flex items-center gap-2 rounded-full border border-rule bg-card p-1.5 pl-4 shadow-[0_8px_30px_-18px_rgb(0_0_0/0.35)] transition-colors focus-within:border-brand">
-        <Icon name="chat" className="text-brand" />
+      <p className="mt-1 text-sm text-ink-soft">Answers come only from what&apos;s on this page. Press / to open it from anywhere.</p>
+      <div className="mt-3 flex gap-2">
         <input
           id="ask-bar"
           value={text}
@@ -37,12 +27,11 @@ export default function AskBar() {
           maxLength={500}
           autoComplete="off"
           enterKeyHint="send"
-          placeholder={starterQuestions[hint]}
-          className="min-h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-soft"
+          placeholder={`For example: what did ${me.short} build at Oracle?`}
+          className="min-h-12 min-w-0 flex-1 rounded-lg border border-line bg-paper px-4 text-base outline-none placeholder:text-ink-soft/80 focus:border-blue"
         />
-        <kbd className="hidden rounded-md border border-rule px-1.5 py-0.5 font-mono text-[11px] text-soft lg:inline">/</kbd>
-        <button type="submit" aria-label="Ask" className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-on-brand">
-          <Icon name="up" size={17} />
+        <button type="submit" className="button button-solid shrink-0">
+          Ask
         </button>
       </div>
     </form>

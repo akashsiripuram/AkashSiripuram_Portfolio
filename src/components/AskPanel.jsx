@@ -103,41 +103,41 @@ export default function AskPanel({ open, onClose, pending }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="ask-title"
-        className={`absolute inset-x-0 bottom-0 flex h-[88dvh] flex-col overflow-hidden rounded-t-3xl border border-rule bg-card shadow-2xl transition-transform duration-300 ease-out sm:inset-y-3 sm:right-3 sm:left-auto sm:h-auto sm:w-[28rem] sm:rounded-3xl ${
+        className={`absolute inset-x-0 bottom-0 flex h-[88dvh] flex-col overflow-hidden rounded-t-2xl border border-line bg-sheet shadow-2xl transition-transform duration-300 ease-out sm:inset-y-3 sm:right-3 sm:left-auto sm:h-auto sm:w-[28rem] sm:rounded-2xl ${
           open ? "translate-y-0 sm:translate-x-0" : "translate-y-full sm:translate-x-[110%] sm:translate-y-0"
         }`}
       >
-        <span aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-rule sm:hidden" />
-        <header className="flex items-center justify-between gap-3 border-b border-rule px-5 py-3.5">
+        <span aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-line sm:hidden" />
+        <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
           <div>
             <h2 id="ask-title" className="flex items-center gap-2 font-medium">
-              <Icon name="chat" className="text-brand" /> Ask about {me.short}
+              Ask about {me.short}
             </h2>
-            <p className="mt-0.5 font-mono text-[11px] text-soft">
-              {offline ? "instant answers · from this site" : "AI · answers only from this site"}
+            <p className="mt-0.5 text-sm text-ink-soft">
+              {offline ? "Instant answers from this page" : "AI answers from this page only"}
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="grid size-11 place-items-center rounded-full text-soft hover:text-text">
+          <button type="button" onClick={onClose} aria-label="Close" className="grid size-11 place-items-center rounded-full text-ink-soft hover:text-ink">
             <Icon name="close" size={20} />
           </button>
         </header>
 
         <div ref={logRef} className="relative flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5" aria-live="polite" aria-busy={waiting}>
-          <p className="max-w-[90%] rounded-2xl rounded-bl-md bg-bg px-4 py-2.5 text-[15px] leading-relaxed">{hello}</p>
+          <p className="max-w-[90%] rounded-2xl rounded-bl-md bg-paper px-4 py-2.5 text-[15px] leading-relaxed">{hello}</p>
 
           {chat.map((m, i) =>
             m.role === "user" ? (
               <div key={i} data-q className="flex justify-end">
-                <p className="max-w-[90%] rounded-2xl rounded-br-md bg-text px-4 py-2.5 text-[15px] leading-relaxed text-bg">{m.content}</p>
+                <p className="max-w-[90%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[15px] leading-relaxed text-paper">{m.content}</p>
               </div>
             ) : (
               <div key={i}>
-                <p className="max-w-[90%] whitespace-pre-line rounded-2xl rounded-bl-md bg-bg px-4 py-2.5 text-[15px] leading-relaxed">{m.content}</p>
+                <p className="max-w-[90%] whitespace-pre-line rounded-2xl rounded-bl-md bg-paper px-4 py-2.5 text-[15px] leading-relaxed">{m.content}</p>
                 {m.see.length > 0 && (
-                  <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-1 text-xs text-soft">
+                  <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-1 text-xs text-ink-soft">
                     See:
                     {m.see.map(([anchor, section]) => (
-                      <a key={anchor} href={`#${anchor}`} onClick={onClose} className="underline-link">
+                      <a key={anchor} href={`#${anchor}`} onClick={onClose} className="text-link">
                         {section}
                       </a>
                     ))}
@@ -148,9 +148,9 @@ export default function AskPanel({ open, onClose, pending }) {
           )}
 
           {waiting && (
-            <p className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-bg px-4 py-3.5" role="status" aria-label="Writing an answer">
+            <p className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-paper px-4 py-3.5" role="status" aria-label="Writing an answer">
               {[0, 150, 300].map((d) => (
-                <span key={d} className="size-1.5 animate-bounce rounded-full bg-soft" style={{ animationDelay: `${d}ms` }} />
+                <span key={d} className="size-1.5 animate-bounce rounded-full bg-ink-soft" style={{ animationDelay: `${d}ms` }} />
               ))}
             </p>
           )}
@@ -162,7 +162,7 @@ export default function AskPanel({ open, onClose, pending }) {
                   key={q}
                   type="button"
                   onClick={() => ask(q)}
-                  className="min-h-10 rounded-full border border-rule px-3.5 text-left text-sm transition-colors hover:border-brand hover:text-brand"
+                  className="min-h-10 rounded-full border border-line px-3.5 text-left text-sm transition-colors hover:border-blue hover:text-blue"
                 >
                   {q}
                 </button>
@@ -172,7 +172,7 @@ export default function AskPanel({ open, onClose, pending }) {
         </div>
 
         <form
-          className="flex items-center gap-2 border-t border-rule p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          className="flex items-center gap-2 border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           onSubmit={(e) => {
             e.preventDefault();
             ask(draft);
@@ -190,13 +190,13 @@ export default function AskPanel({ open, onClose, pending }) {
             autoComplete="off"
             enterKeyHint="send"
             placeholder="Ask a follow-up…"
-            className="min-h-11 min-w-0 flex-1 rounded-full border border-rule bg-bg px-4 text-base outline-none placeholder:text-soft focus:border-brand"
+            className="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-paper px-4 text-base outline-none placeholder:text-ink-soft focus:border-blue"
           />
           <button
             type="submit"
             disabled={waiting || !draft.trim()}
             aria-label="Send"
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-on-brand transition-opacity disabled:opacity-40"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-blue text-on-blue transition-opacity disabled:opacity-40"
           >
             <Icon name="up" size={18} />
           </button>

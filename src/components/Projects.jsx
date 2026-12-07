@@ -1,28 +1,54 @@
 import { useState } from "react";
-import Icon from "./Icon.jsx";
-import { projects } from "../content/site.js";
+import { work, projects } from "../content/site.js";
 
-// Shows the three strongest side projects; the rest are one tap away.
-export default function Projects() {
+// Hackathon builds in a compact table, then side projects (3 shown, rest on request).
+export function HackathonBuilds() {
+  const builds = work.filter((w) => w.compact);
+  return (
+    <div className="border-t border-line py-12 sm:py-16">
+      <h3 className="text-2xl font-extrabold tracking-tight">Hackathon wins</h3>
+      <ul className="mt-6 divide-y divide-line border-y border-line">
+        {builds.map((b) => (
+          <li key={b.slug} id={b.slug} className="grid gap-x-8 gap-y-2 py-5 md:grid-cols-[10rem_1fr_11rem]">
+            <div>
+              <p className="text-lg font-bold">{b.name}</p>
+              <p className="text-sm font-semibold text-blue">{b.results[0][0]} {b.results[0][1]}</p>
+            </div>
+            <p className="measure text-ink-soft">{b.oneLiner}</p>
+            <p className="flex gap-5 md:flex-col md:gap-1 md:text-right">
+              {b.links.map(([label, href]) => (
+                <a key={href} href={href} target="_blank" rel="noreferrer" className="text-link py-1.5 md:py-0">
+                  {label}
+                </a>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function SideProjects() {
   const [all, setAll] = useState(false);
   const shown = all ? projects : projects.filter((p) => p.featured);
   return (
-    <div id="projects" data-reveal className="mt-6 overflow-hidden rounded-2xl border border-rule bg-card">
-      <h3 className="label border-b border-rule px-5 py-4 sm:px-6">More projects</h3>
-      <ul className="divide-y divide-rule">
+    <div id="projects" className="border-t border-line py-12 sm:py-16">
+      <h3 className="text-2xl font-extrabold tracking-tight">Other things I&apos;ve built</h3>
+      <ul className="mt-6 divide-y divide-line border-y border-line">
         {shown.map((p) => (
-          <li key={p.name} className="grid gap-1.5 px-5 py-4 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-6 sm:px-6">
-            <p className="font-semibold">{p.name}</p>
-            <p className="text-sm leading-relaxed text-soft">
-              {p.what} <span className="font-mono text-[11px]">{p.tech}</span>
+          <li key={p.name} className="grid gap-x-8 gap-y-1 py-5 md:grid-cols-[10rem_1fr_11rem]">
+            <p className="text-lg font-bold">{p.name}</p>
+            <p className="measure text-ink-soft">
+              {p.what} <span className="text-sm">({p.tech})</span>
             </p>
-            <p className="flex gap-5 text-sm">
-              <a href={p.code} target="_blank" rel="noreferrer" className="underline-link inline-flex items-center gap-1.5 py-2 sm:py-0">
-                <Icon name="github" size={14} /> Code
+            <p className="flex gap-5 md:flex-col md:gap-1 md:text-right">
+              <a href={p.code} target="_blank" rel="noreferrer" className="text-link py-1.5 md:py-0">
+                Code
               </a>
               {p.live && (
-                <a href={p.live} target="_blank" rel="noreferrer" className="underline-link inline-flex items-center gap-1.5 py-2 sm:py-0">
-                  Live <Icon name="arrow" size={14} />
+                <a href={p.live} target="_blank" rel="noreferrer" className="text-link py-1.5 md:py-0">
+                  Live site
                 </a>
               )}
             </p>
@@ -33,9 +59,9 @@ export default function Projects() {
         type="button"
         onClick={() => setAll(!all)}
         aria-expanded={all}
-        className="min-h-12 w-full border-t border-rule text-sm font-medium text-soft transition-colors hover:text-text"
+        className="mt-4 min-h-11 font-semibold text-blue underline decoration-blue/40 underline-offset-4 hover:decoration-blue"
       >
-        {all ? "Show fewer" : `Show all ${projects.length} projects`}
+        {all ? "Show fewer projects" : `Show all ${projects.length} projects`}
       </button>
     </div>
   );

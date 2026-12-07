@@ -1,68 +1,87 @@
 @import "tailwindcss";
 
+/* Blueprint palette. Light: drafting paper with ultramarine linework.
+   Dark: blueprint navy with pale linework. Amber is reserved for the live
+   signal in the agent graph and the "open to roles" status. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --c-bg: #f6f4ef;
-  --c-card: #ffffff;
-  --c-text: #151513;
-  --c-soft: #5f5d57;
-  --c-rule: #dedad0;
-  --c-brand: #b5400f;
-  --c-on-brand: #ffffff;
+  --c-paper: #f5f7fa;
+  --c-sheet: #ffffff;
+  --c-ink: #141b2d;
+  --c-ink-soft: #4d5872;
+  --c-line: #d7dde8;
+  --c-grid: #e8ecf3;
+  --c-blue: #2337c6;
+  --c-amber: #e89a2c;
+  --c-on-blue: #ffffff;
   color-scheme: light;
 }
 .dark {
-  --c-bg: #121210;
-  --c-card: #1c1c19;
-  --c-text: #edebe5;
-  --c-soft: #a4a198;
-  --c-rule: #34332e;
-  --c-brand: #f48a52;
-  --c-on-brand: #1a110a;
+  --c-paper: #0e1630;
+  --c-sheet: #131d3b;
+  --c-ink: #e8ecf7;
+  --c-ink-soft: #a3aecb;
+  --c-line: #2a3866;
+  --c-grid: #18244a;
+  --c-blue: #9aabff;
+  --c-amber: #f5b44f;
+  --c-on-blue: #0e1630;
   color-scheme: dark;
 }
 
 @theme inline {
-  --color-bg: var(--c-bg);
-  --color-card: var(--c-card);
-  --color-text: var(--c-text);
-  --color-soft: var(--c-soft);
-  --color-rule: var(--c-rule);
-  --color-brand: var(--c-brand);
-  --color-on-brand: var(--c-on-brand);
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-paper: var(--c-paper);
+  --color-sheet: var(--c-sheet);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-line: var(--c-line);
+  --color-grid: var(--c-grid);
+  --color-blue: var(--c-blue);
+  --color-amber: var(--c-amber);
+  --color-on-blue: var(--c-on-blue);
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
-  body { background: var(--c-bg); color: var(--c-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  h1, h2, h3 { text-wrap: balance; }
-  p, li { text-wrap: pretty; }
-  ::selection { background: color-mix(in srgb, var(--c-brand) 25%, transparent); }
-  :focus-visible { outline: 2px solid var(--c-brand); outline-offset: 3px; border-radius: 6px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    font-feature-settings: "tnum" 0;
+  }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.1; }
+  p, li, dd { text-wrap: pretty; }
+  ::selection { background: color-mix(in srgb, var(--c-blue) 22%, transparent); }
+  :focus-visible { outline: 2px solid var(--c-blue); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
-@utility container-page { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; @media (width >= 40rem) { padding-inline: 1.5rem; } @media (width >= 64rem) { padding-inline: 2rem; } }
-@utility label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-soft); }
-@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding-inline: 1.25rem; border-radius: 999px; font-size: 0.875rem; font-weight: 500; transition: background-color .15s, border-color .15s, color .15s; }
-@utility btn-solid { background: var(--c-text); color: var(--c-bg); &:hover { background: color-mix(in srgb, var(--c-text) 85%, var(--c-bg)); } }
-@utility btn-line { border: 1px solid var(--c-rule); background: var(--c-card); color: var(--c-text); &:hover { border-color: color-mix(in srgb, var(--c-text) 45%, transparent); } }
-@utility tag { border: 1px solid var(--c-rule); border-radius: 999px; padding: 0.2rem 0.6rem; font-family: var(--font-mono); font-size: 11px; color: var(--c-soft); }
-@utility underline-link { text-decoration: underline; text-decoration-color: var(--c-rule); text-underline-offset: 4px; &:hover { text-decoration-color: var(--c-brand); } }
+/* Page width and gutters: 16px on phones, growing with the screen. */
+@utility page { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: 1rem; @media (width >= 40rem) { padding-inline: 2rem; } @media (width >= 64rem) { padding-inline: 3rem; } }
+/* Readable measure for running text (under ~75 characters). */
+@utility measure { max-width: 38rem; }
+@utility tabular { font-variant-numeric: tabular-nums; }
 
-/* Scroll reveal: elements marked data-reveal fade up once they enter the viewport
-   (see useReveal in App.jsx). Skipped entirely for reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-  .js [data-reveal].is-visible { opacity: 1; transform: none; }
-}
+/* Buttons: one solid (the main action), one outlined. */
+@utility button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding-inline: 1.15rem; border-radius: 0.6rem; font-weight: 600; font-size: 0.95rem; transition: background-color .15s, border-color .15s, color .15s; }
+@utility button-solid { background: var(--c-ink); color: var(--c-paper); &:hover { background: var(--c-blue); color: var(--c-on-blue); } }
+@utility button-plain { border: 1.5px solid var(--c-line); color: var(--c-ink); background: var(--c-sheet); &:hover { border-color: var(--c-blue); color: var(--c-blue); } }
 
-@media (prefers-reduced-motion: no-preference) {
-  .rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
-  .rise-2 { animation-delay: .08s; }
-  .rise-3 { animation-delay: .16s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+/* Text links: ultramarine with an underline that strengthens on hover. */
+@utility text-link { color: var(--c-blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, var(--c-blue) 40%, transparent); &:hover { text-decoration-color: var(--c-blue); } }
+
+/* Drafting-grid background, used only on the agent graph canvas. */
+@utility drafting-grid {
+  background-color: var(--c-sheet);
+  background-image:
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
 }
