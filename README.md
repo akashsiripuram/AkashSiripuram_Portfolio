@@ -10,8 +10,11 @@ Built with React, Vite and Tailwind CSS v4, deployed on Vercel.
 
 The whole page is one terminal session: each section is a command and its output.
 
-- `whoami` types itself once on load, then shows the intro, resume and email.
-- `cat highlights.txt`, `ls projects/` (click a project to expand its README), `cat experience.log`,
+- The opening screen is split like tmux: `whoami` (types itself once, then shows the intro, resume,
+  email and LinkedIn) beside `cat recruiter.json`, a colour-coded summary of role, location, open-to
+  roles, experience, education, highlights and core stack (`recruiter` in `src/content/site.js`).
+- Navigation is a tmux status bar; the section you're reading gets the `*` active marker.
+- `ls projects/` (click a project to expand its README), `cat experience.log`,
   `cat achievements.txt`, `skills --list` and `contact`.
 - **A live prompt** at the end: visitors can type `help`, `projects`, `resume`, `contact` and other
   commands, or ask a question in plain English. Questions are answered by Claude using only this

@@ -224,3 +224,15 @@ export const starterQuestions = [
   "Which hackathons has he won?",
   "Is he open to new roles?",
 ];
+
+// The quick-scan summary shown as recruiter.json in the hero. Facts only.
+export const recruiter = [
+  ["role", "Associate Consultant Developer, Oracle"],
+  ["location", "Hyderabad, India"],
+  ["open_to", ["SDE-1", "AI engineering"]],
+  ["work_from", ["Hyderabad", "Bengaluru", "Remote"]],
+  ["experience", ["Oracle, developer (Jul 2026 – now)", "Oracle, project intern (Jan – Jul 2026)", "Digital Guruji, full-stack intern (2024–25)"]],
+  ["education", "B.Tech CSE, CVR College of Engineering, 2026, CGPA 9.18"],
+  ["highlights", ["400+ C2M components configured by my agent", "80% less process time with LangGraph", "5 hackathon wins out of 10+"]],
+  ["core_stack", ["LangGraph", "LangChain", "Codex", "Python", "Java", "React", "Node.js", "FastAPI"]],
+];

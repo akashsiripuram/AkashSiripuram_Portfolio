@@ -25,7 +25,7 @@ export default function Whoami() {
   }, []);
 
   return (
-    <section id="about" aria-label="About" className="px-4 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12">
+    <div>
       <Prompt as="div">
         <span className="sr-only">{COMMAND}</span>
         <span aria-hidden="true">{typed}</span>
@@ -33,12 +33,12 @@ export default function Whoami() {
       </Prompt>
 
       <div className={`mt-6 transition-opacity duration-500 ${done ? "opacity-100" : "opacity-0"}`}>
-        <h1 className="font-mono text-[2rem] leading-tight font-semibold tracking-tight sm:text-5xl">{me.name}</h1>
+        <h1 className="font-mono text-[2rem] leading-tight font-semibold tracking-tight sm:text-[2.6rem]">{me.name}</h1>
         <p className="mt-2 font-mono text-green sm:text-lg">
           {me.title} @ {me.org}, {me.city}
         </p>
-        <p className="measure mt-6 text-xl leading-snug font-medium sm:text-2xl">{me.pitch.join(" ")}</p>
-        <p className="measure mt-4 text-dim sm:text-lg">{me.about.replace(/^[^.]*\.\s*/, "")}</p>
+        <p className="measure mt-6 text-xl leading-snug font-medium sm:text-[1.4rem]">{me.pitch.join(" ")}</p>
+        <p className="measure mt-4 text-dim">{me.about.replace(/^[^.]*\.\s*/, "")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={me.resume} target="_blank" rel="noreferrer" className="key key-main">
             ./resume.pdf
@@ -46,15 +46,15 @@ export default function Whoami() {
           <a href={`mailto:${me.email}`} className="key key-alt">
             mail {me.short.toLowerCase()}
           </a>
-          <a href="#shell" className="key key-alt">
-            ask a question
+          <a href={me.linkedin} target="_blank" rel="noreferrer" className="key key-alt">
+            linkedin
           </a>
         </div>
-        <p className="mt-6 flex items-center gap-2.5 font-mono text-sm text-dim">
-          <span className="size-2 shrink-0 rounded-full bg-green" aria-hidden="true" />
-          {me.status}
+        <p className="mt-6 flex items-start gap-2.5 font-mono text-sm text-dim">
+          <span className="mt-1.5 size-2 shrink-0 rounded-full bg-green" aria-hidden="true" />
+          {me.status.replace(" · ", ", ")}
         </p>
       </div>
-    </section>
+    </div>
   );
 }

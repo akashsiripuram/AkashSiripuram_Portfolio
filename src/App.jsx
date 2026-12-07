@@ -1,7 +1,6 @@
-import TopBar from "./components/TopBar.jsx";
-import Whoami from "./components/Whoami.jsx";
+import StatusBar from "./components/StatusBar.jsx";
+import Hero from "./components/Hero.jsx";
 import Block from "./components/Block.jsx";
-import Highlights from "./components/Highlights.jsx";
 import { FeaturedProjects, OtherProjects } from "./components/Projects.jsx";
 import Experience from "./components/Experience.jsx";
 import { Achievements, Skills } from "./components/Achievements.jsx";
@@ -14,10 +13,10 @@ import { me } from "./content/site.js";
 export default function App() {
   return (
     <>
-      <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-green focus:px-4 focus:py-2 focus:text-bg">
+      <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-text focus:px-4 focus:py-2 focus:text-bg">
         Skip to projects
       </a>
-      <TopBar />
+      <StatusBar />
       <main className="page py-6 sm:py-10">
         <div className="overflow-hidden rounded-lg border border-line bg-[#12171d] shadow-[0_30px_80px_-40px_rgb(0_0_0/0.9)]">
           <div className="flex items-center gap-2 border-b border-line bg-panel px-4 py-2.5" aria-hidden="true">
@@ -26,10 +25,7 @@ export default function App() {
             <span className="size-3 rounded-full bg-[#28c840]" />
             <span className="ml-3 truncate font-mono text-xs text-dim">akash@portfolio: ~ (zsh)</span>
           </div>
-          <Whoami />
-          <Block id="highlights" command="cat highlights.txt">
-            <Highlights />
-          </Block>
+          <Hero />
           <Block id="projects" command="ls projects/">
             <FeaturedProjects />
             <p className="mt-8 font-mono text-sm text-dim">$ ls side-projects/</p>
