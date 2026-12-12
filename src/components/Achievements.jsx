@@ -1,8 +1,20 @@
-import { wins, credentials, stack } from "../content/site.js";
+import { awards, wins, credentials, stack } from "../content/site.js";
 
 export function Achievements() {
   return (
     <div className="space-y-5">
+      <div>
+        <p className="font-medium">Recognition at Oracle</p>
+        <ul className="mt-2 space-y-2">
+          {awards.map((a) => (
+            <li key={a.name}>
+              <span className="font-mono text-amber">★</span> <span className="font-medium">{a.name}</span>
+              <span className="text-dim">, {a.org}</span>
+              {a.detail && <p className="measure mt-0.5 pl-5 text-dim">{a.detail}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
       <div>
         <p className="font-medium">{wins.headline}</p>
         <ul className="mt-2 space-y-1 text-dim">

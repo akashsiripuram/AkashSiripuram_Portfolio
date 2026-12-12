@@ -1,7 +1,7 @@
 // Third-person facts about Akash, built from src/content/site.js.
 // The API sends them to Claude as its only source; the browser searches them
 // when the API isn't reachable.
-import { me, numbers, work, building, projects, jobs, clubs, wins, credentials, stack } from "../content/site.js";
+import { me, numbers, work, building, projects, jobs, clubs, awards, wins, credentials, stack } from "../content/site.js";
 
 const he = (s) =>
   s
@@ -17,11 +17,11 @@ export function facts() {
 
   add(
     "About",
-    "top",
+    "about",
     `${me.name} is an ${me.title} at ${me.org}, based in ${me.city}, working on Oracle Utilities Customer to Meter (C2M). He builds agentic automation with Codex, LangGraph and LangChain on top of enterprise billing systems, and ships full-stack products with React, Node.js and FastAPI.`
   );
   add("Availability", "contact", `${me.status}. Email: ${me.email}. LinkedIn: ${me.linkedin}. GitHub: ${me.github}. Resume: ${me.resume}.`);
-  numbers.forEach((x) => add("Highlights", "top", `${x.n}: ${x.text}.`));
+  numbers.forEach((x) => add("Highlights", "about", `${x.n}: ${x.text}.`));
 
   work.forEach((w) => {
     add(w.name, w.slug, `${w.name} (${w.tag}): ${w.oneLiner}`);
@@ -43,12 +43,13 @@ export function facts() {
   });
   clubs.forEach((c) => add(c.org, "experience", `${c.role} at ${c.org}, ${c.when}: ${c.what}`));
 
-  add("Hackathons", "credentials", `${wins.headline} entered.`);
-  wins.list.forEach((w) => add("Hackathons", "credentials", `${w.place} place at ${w.event} (${w.detail}), ${w.when}.`));
-  add("Education", "credentials", `${credentials.degree}, ${credentials.school}, ${credentials.years}, CGPA ${credentials.cgpa}.`);
-  add("Certification", "credentials", credentials.cert);
-  add("Competitive programming", "credentials", credentials.dsa);
-  stack.forEach(([group, items]) => add("Skills", "credentials", `${group}: ${items}.`));
+  awards.forEach((a) => add("Awards", "achievements", `${a.name} at ${a.org}.${a.detail ? " " + a.detail : ""}`));
+  add("Hackathons", "achievements", `${wins.headline} entered.`);
+  wins.list.forEach((w) => add("Hackathons", "achievements", `${w.place} place at ${w.event} (${w.detail}), ${w.when}.`));
+  add("Education", "achievements", `${credentials.degree}, ${credentials.school}, ${credentials.years}, CGPA ${credentials.cgpa}.`);
+  add("Certification", "achievements", credentials.cert);
+  add("Competitive programming", "achievements", credentials.dsa);
+  stack.forEach(([group, items]) => add("Skills", "achievements", `${group}: ${items}.`));
 
   return out;
 }
@@ -83,8 +84,10 @@ const RELATED = {
   won: ["hackathon", "hackathons", "place"],
   win: ["hackathon", "hackathons", "place"],
   wins: ["hackathon", "hackathons", "place"],
-  awards: ["hackathon", "hackathons", "place", "certification"],
-  achievements: ["hackathon", "hackathons", "place", "400+", "80%"],
+  awards: ["award", "blaze", "recognition", "hackathon", "place"],
+  award: ["blaze", "recognition", "awards"],
+  recognition: ["award", "blaze", "awards"],
+  achievements: ["award", "blaze", "hackathon", "hackathons", "place", "400+", "80%"],
   college: ["cgpa", "education"],
   education: ["cgpa", "college"],
   study: ["cgpa", "college"],
@@ -176,6 +179,17 @@ function overview() {
 // Ready-made answers for the broad topics recruiters ask about most.
 const TOPICS = [
   {
+    words: ["awards", "award", "recognition", "recognised", "recognized", "achievements", "achievement", "honours", "honors", "accolades"],
+    answer: () =>
+      [
+        "Recognition at Oracle:",
+        ...awards.map((a) => `• ${a.name}${a.detail ? `: ${a.detail.replace(/\bI built\b/, "he built")}` : ""}`),
+        "",
+        `${wins.headline}:`,
+        ...wins.list.map((w) => `• ${w.place} at ${w.event} (${w.when})`),
+      ].join("\n"),
+  },
+  {
     words: ["ai", "agent", "agents", "agentic", "llm", "llms", "genai", "rag"],
     answer: () =>
       [
@@ -211,6 +225,10 @@ const TOPICS = [
 function topicAnswer(question) {
   const raw = tokenize(question);
   const asked = new Set([...raw, ...raw.map(correct)]);
+  // Award questions get the full list, unless they name one award or tool specifically.
+  const awardTopic = TOPICS[0];
+  const namesOne = ["blaze", "configengine", "ratestudio"].some((w) => asked.has(w));
+  if (!namesOne && awardTopic.words.some((w) => asked.has(w))) return awardTopic.answer();
   // A specific term (e.g. "LangGraph") means the visitor wants detail, not the overview list.
   const specific = askedWords(question).filter((w) => !TOPICS.some((t) => t.words.includes(w)));
   if (specific.some((w) => vocab().has(w))) return null;

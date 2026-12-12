@@ -40,12 +40,14 @@ export const work = [
     did: [
       "Built an internal Codex plugin with custom skills that configures 400+ C2M components end to end through the platform's web services.",
       "Built a LangGraph-based automation extension for C2M / MTM that reduced process execution time by 80% in a high-volume enterprise environment.",
+      "Built ConfigEngine and RateStudio, continuous-innovation tools that cut manual effort and turnaround time; they earned Oracle's Blaze Award for Zero Limits in Innovation.",
     ],
     more: ["Restructured batch pipelines for billing cycles and customer-data integrations in 4GL and Groovy, reducing manual work in CRM workflows."],
     results: [
       ["Days → ~1 hr", "full configuration"],
       ["400+", "components configured"],
       ["−80%", "process execution time"],
+      ["Blaze Award", "Zero Limits in Innovation"],
     ],
     tech: ["OpenAI Codex", "Custom skills", "LangGraph", "Oracle C2M / MTM", "Web services", "Groovy", "4GL"],
     flow: {
@@ -158,6 +160,7 @@ export const jobs = [
     where: "Hyderabad",
     did: [
       "Built an AI-powered Codex plugin with custom skills that configures 400+ Oracle Utilities C2M components end to end through web services — days of work down to about an hour.",
+      "Won Oracle's Blaze Award for Zero Limits in Innovation for ConfigEngine and RateStudio, tools I built that reduce manual effort and turnaround time. Also recognised in Oracle's New Grad Challenge.",
       "Configure rate schedules, tariffs and business rules in C2M for the eThekwini utility billing project.",
       "Automate billing workflows with Groovy and 4GL, and build batch jobs for large-scale billing and customer-data operations.",
       "Building a React Flow visual rate builder.",
@@ -191,6 +194,20 @@ export const clubs = [
   ["GDG On Campus CVR", "Web Core Team Member", "Sep 2024 – Dec 2025", "Organised developer sessions and hackathon initiatives; mentored peers on web development."],
   ["LDC CVR", "Tech Team Member", "Feb 2025 – Dec 2025", "Built and maintained the club website for events and galleries."],
 ].map(([org, role, when, what]) => ({ org, role, when, what }));
+
+// Recognition at Oracle, shown first in achievements and in recruiter.json.
+export const awards = [
+  {
+    name: "Blaze Award, Zero Limits in Innovation",
+    org: "Oracle",
+    detail: "For a continuous-innovation solution that reduced manual effort and turnaround time. Tools I built: ConfigEngine and RateStudio.",
+  },
+  {
+    name: "New Grad Challenge recognition",
+    org: "Oracle",
+    detail: "",
+  },
+];
 
 export const wins = {
   headline: "5 hackathon wins out of 10+",
@@ -233,6 +250,6 @@ export const recruiter = [
   ["work_from", ["Hyderabad", "Bengaluru", "Remote"]],
   ["experience", ["Oracle, developer (Jul 2026 – now)", "Oracle, project intern (Jan – Jul 2026)", "Digital Guruji, full-stack intern (2024–25)"]],
   ["education", "B.Tech CSE, CVR College of Engineering, 2026, CGPA 9.18"],
-  ["highlights", ["400+ C2M components configured by my agent", "80% less process time with LangGraph", "5 hackathon wins out of 10+"]],
+  ["highlights", ["Oracle Blaze Award, Zero Limits in Innovation", "Oracle New Grad Challenge recognition", "400+ C2M components configured by my agent", "80% less process time with LangGraph", "5 hackathon wins out of 10+"]],
   ["core_stack", ["LangGraph", "LangChain", "Codex", "Python", "Java", "React", "Node.js", "FastAPI"]],
 ];

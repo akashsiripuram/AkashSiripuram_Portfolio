@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Prompt from "./Prompt.jsx";
-import { me, work, jobs, stack, wins, credentials } from "../content/site.js";
+import { me, work, jobs, stack, awards, wins, credentials } from "../content/site.js";
 import { searchAnswer } from "../lib/facts.js";
 
 // An interactive prompt. Known commands print their output; anything else is
@@ -12,6 +12,7 @@ const HELP = `Commands:
   projects     what I've built
   experience   where I've worked
   skills       what I work with
+  awards       recognition at Oracle
   wins         hackathons and education
   contact      how to reach me
   resume       open my resume
@@ -26,6 +27,7 @@ const COMMANDS = {
   ls: () => COMMANDS.projects(),
   experience: () => jobs.map((j) => `[${j.when}] ${j.role}, ${j.org}`).join("\n"),
   skills: () => stack.map(([g, items]) => `${g}: ${items}`).join("\n"),
+  awards: () => awards.map((a) => `★ ${a.name}, ${a.org}${a.detail ? `\n  ${a.detail}` : ""}`).join("\n"),
   wins: () =>
     [`${wins.headline}:`, ...wins.list.map((w) => `  ${w.place} ${w.event} (${w.when})`), `${credentials.degree}, ${credentials.school}, CGPA ${credentials.cgpa}`].join("\n"),
   contact: () => `email     ${me.email}\nlinkedin  ${me.linkedin}\ngithub    ${me.github}`,
