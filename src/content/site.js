@@ -14,7 +14,7 @@ export const me = {
     "Associate Consultant Developer at Oracle. I build agentic automation on enterprise billing systems with Codex and LangGraph, and ship full-stack products with React, Node.js and FastAPI.",
   status: "Open to SDE-1 and AI engineering roles · Hyderabad, Bengaluru or remote",
   email: "siripuramakash2005@gmail.com",
-  resume: "https://drive.google.com/file/d/1HQtgjVaGF-j7RmHRoow5oWVXwp9M8smB/view?usp=drive_link",
+  resume: "https://drive.google.com/file/d/1aTNfUR0uzfR-PYL1a_DmUHHkp1LKSTcV/view?usp=sharing",
   github: "https://github.com/akashsiripuram",
   linkedin: "https://www.linkedin.com/in/siripuramakash",
   leetcode: "https://leetcode.com/u/Akash_siripuram/",
